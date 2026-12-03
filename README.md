@@ -182,7 +182,6 @@ System Architecture
 
 Data Flow Diagram
 
-Database Schema
 
 Ethical Considerations
 
