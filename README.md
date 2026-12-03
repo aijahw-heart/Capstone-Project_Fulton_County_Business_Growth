@@ -189,4 +189,4 @@ Our project uses aggregated census tract data to protect privacy. We will identi
 
 Project Status
 
-Planning Phase – Progress
+Planning Phase – in Progress
