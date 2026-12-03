@@ -1,0 +1,10 @@
+pandas
+openpyxl
+fastapi
+uvicorn
+streamlit
+matplotlib
+requests
+google-cloud-storage
+pytest
+httpx
