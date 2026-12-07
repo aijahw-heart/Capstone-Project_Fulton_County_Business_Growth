@@ -10,3 +10,5 @@ requests==2.32.3
 plotly
 pytest
 httpx
+pytest-cov
+flake8
