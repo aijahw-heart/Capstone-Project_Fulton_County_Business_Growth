@@ -7,3 +7,8 @@ google-cloud-storage==2.18.2
 streamlit==1.37.0
 matplotlib==3.9.1
 requests==2.32.3
+plotly
+pytest
+pytest-cov
+flake8
+httpx
