@@ -12,3 +12,4 @@ pytest
 httpx
 pytest-cov
 flake8
+autopep8

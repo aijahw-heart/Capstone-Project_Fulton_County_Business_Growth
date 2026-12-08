@@ -14,12 +14,9 @@ def clean_and_prepare_data():
 
     print("Loading data from:", raw_path)
 
-
     df = pd.read_csv(raw_path, sep="\t", skiprows=1)
 
-
     df.columns = df.columns.str.strip()
-
 
     df_filtered = df[
         [
@@ -32,7 +29,6 @@ def clean_and_prepare_data():
         ]
     ].copy()
 
-
     df_filtered.columns = [
         "tract_id",
         "county",
@@ -42,10 +38,8 @@ def clean_and_prepare_data():
         "business_growth",
     ]
 
-
     df_filtered.drop_duplicates(inplace=True)
     df_filtered.dropna(inplace=True)
-
 
     df_filtered.to_csv(clean_path, index=False)
     print("Data cleaned and saved successfully to:", clean_path)

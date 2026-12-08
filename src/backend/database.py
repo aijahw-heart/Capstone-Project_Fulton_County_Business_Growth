@@ -7,6 +7,7 @@ engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
+
 class Economy(Base):
     __tablename__ = "economy"
     id = Column(Integer, primary_key=True, index=True)
@@ -16,6 +17,7 @@ class Economy(Base):
     year = Column(Integer)
     loans_growth = Column(Float)
     business_growth = Column(Float)
+
 
 def init_db():
     Base.metadata.create_all(bind=engine)
