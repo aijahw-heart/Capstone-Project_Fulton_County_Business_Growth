@@ -27,7 +27,7 @@ def dashboard(monkeypatch, sample_data):
         lambda *args, **kwargs: sample_data.copy()
     )
     app = AppTest.from_file("src/frontend/app.py")
-    app.run()
+    app.run(timeout=30)
     return app
 
 
