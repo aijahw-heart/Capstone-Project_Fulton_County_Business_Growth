@@ -24,8 +24,8 @@ def clean_and_prepare_data():
             "County",
             "State",
             "Year",
-            "Growth",
-            "Inclusion",
+            "Small Business Loans Tract, %",
+            "New Businesses Tract, %",
         ]
     ].copy()
 
