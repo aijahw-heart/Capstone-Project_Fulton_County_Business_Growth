@@ -19,9 +19,9 @@ Location: Fulton County, Georgia
 
 Years: 2020–2022
 
-Census Tracts: 327
+Census Tracts in cleaned data: 326
 
-Total Records: 981
+Cleaned records currently loaded: 977 (325 tracts have all three years)
 
 Category: Economy
 
@@ -55,7 +55,7 @@ Frontend Developer
 
 Create the Streamlit dashboard.
 
-Create visualizations using Matplotlib.
+Create visualizations using Plotly.
 
 Add year and census tract filters.
 
@@ -167,7 +167,7 @@ Setup Instructions
 
 Clone the GitHub repository.
 
-Open the project in PyCharm.
+Open the project folder in VS Code.
 
 Create and activate a virtual environment.
 
@@ -189,4 +189,6 @@ Our project uses aggregated census tract data to protect privacy. We will identi
 
 Project Status
 
-Planning Phase – in Progress
+Finalization: FastAPI, SQLite, Cloud Storage routes, dashboard integration,
+automated tests, and GitHub Actions are implemented. Verify live Cloud Storage
+access and run final presentation checks before presenting.

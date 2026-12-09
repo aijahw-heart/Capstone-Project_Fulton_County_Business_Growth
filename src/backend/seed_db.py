@@ -1,6 +1,9 @@
 from pathlib import Path
+
 import pandas as pd
+
 from src.backend.database import Economy, SessionLocal, init_db
+
 
 def seed_database():
     init_db()
@@ -23,6 +26,7 @@ def seed_database():
         db.add_all(rows)
         db.commit()
     print(f"Loaded {len(rows)} records into SQLite.")
+
 
 if __name__ == "__main__":
     seed_database()

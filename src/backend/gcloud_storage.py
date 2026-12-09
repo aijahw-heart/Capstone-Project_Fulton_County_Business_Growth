@@ -1,5 +1,7 @@
 from datetime import timedelta
+
 from google.cloud import storage
+
 
 def upload_file(bucket_name, object_name, file_obj):
     bucket = storage.Client().bucket(bucket_name)
@@ -8,6 +10,7 @@ def upload_file(bucket_name, object_name, file_obj):
         file_obj, rewind=True, content_type="text/csv"
     )
     return blob.name
+
 
 def signed_download_url(bucket_name, object_name):
     bucket = storage.Client().bucket(bucket_name)

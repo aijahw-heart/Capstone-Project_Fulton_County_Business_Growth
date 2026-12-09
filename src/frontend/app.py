@@ -26,14 +26,8 @@ def fetch_api_data():
         return pd.DataFrame()
 
 
-# Load cleaned CSV
-df = pd.read_csv(
-    "data/cleaned_fulton_county.csv",
-    dtype={"tract_id": str}
-)
-
-# Use when FastAPI is completed
-# df = fetch_api_data()
+# Load the cleaned records through FastAPI.
+df = fetch_api_data()
 
 # Check if data is available
 if df.empty:
@@ -240,7 +234,7 @@ with tab3:
         missing_values.to_frame("Missing Values"),
         use_container_width=True
     )
-    st.caption("Data quality counts are based on the cleaned CSV.")
+    st.caption("Data quality counts are based on the API data.")
 
     # Census tract representation
     representation = df.groupby("year")[

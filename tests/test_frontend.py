@@ -1,6 +1,25 @@
 import pandas as pd
 import pytest
+import requests
 from streamlit.testing.v1 import AppTest
+
+
+class FakeResponse:
+    def __init__(self, records):
+        self.records = records
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self.records
+
+
+def mock_api(monkeypatch, data):
+    records = data.to_dict("records")
+    monkeypatch.setattr(
+        requests, "get", lambda *args, **kwargs: FakeResponse(records)
+    )
 
 
 @pytest.fixture
@@ -22,10 +41,7 @@ def sample_data():
 
 @pytest.fixture
 def dashboard(monkeypatch, sample_data):
-    monkeypatch.setattr(
-        pd, "read_csv",
-        lambda *args, **kwargs: sample_data.copy()
-    )
+    mock_api(monkeypatch, sample_data)
     app = AppTest.from_file("src/frontend/app.py")
     app.run(timeout=30)
     return app
@@ -94,10 +110,7 @@ def test_correlation(dashboard, sample_data):
 
 # Test missing data
 def test_empty_data(monkeypatch, sample_data):
-    monkeypatch.setattr(
-        pd, "read_csv",
-        lambda *args, **kwargs: sample_data.iloc[0:0].copy()
-    )
+    mock_api(monkeypatch, sample_data.iloc[0:0])
     app = AppTest.from_file("src/frontend/app.py")
     app.run()
     assert app.warning[0].value == "No data available."
@@ -123,10 +136,7 @@ def test_single_record(dashboard):
 def test_incomplete_tracts(monkeypatch, sample_data):
     data = sample_data[sample_data["year"] == 2020]
 
-    monkeypatch.setattr(
-        pd, "read_csv",
-        lambda *args, **kwargs: data.copy()
-    )
+    mock_api(monkeypatch, data)
     app = AppTest.from_file("src/frontend/app.py")
     app.run()
     assert app.warning[0].value == (
@@ -138,10 +148,7 @@ def test_incomplete_tracts(monkeypatch, sample_data):
 def test_large_dataset(monkeypatch, sample_data):
     data = pd.concat([sample_data] * 1000, ignore_index=True)
 
-    monkeypatch.setattr(
-        pd, "read_csv",
-        lambda *args, **kwargs: data.copy()
-    )
+    mock_api(monkeypatch, data)
     app = AppTest.from_file("src/frontend/app.py")
     app.run()
     assert app.metric[0].value == "4000"
