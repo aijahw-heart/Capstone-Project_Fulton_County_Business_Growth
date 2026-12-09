@@ -1,6 +1,9 @@
-.venv/
 .idea/
+*.xml
 __pycache__/
 .env
 credentials.json
 .coverage
+*.db
+.venv/
+.venv*/

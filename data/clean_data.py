@@ -5,12 +5,8 @@ import pandas as pd
 def clean_and_prepare_data():
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
-
     raw_path = os.path.join(script_dir, "fulton_county.xlsx")
-
-    clean_path = os.path.join(
-        script_dir, "cleaned_fulton_county.csv"
-    )
+    clean_path = os.path.join(script_dir, "cleaned_fulton_county.csv")
 
     print("Loading data from:", raw_path)
 
