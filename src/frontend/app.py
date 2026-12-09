@@ -236,7 +236,10 @@ with tab3:
     col3.metric("Total Census Tracts", df["tract_id"].nunique())
     col4.metric("Complete Census Tracts", len(complete_tracts))
 
-    st.dataframe(missing_values)
+    st.dataframe(
+        missing_values.to_frame("Missing Values"),
+        use_container_width=True
+    )
     st.caption("Data quality counts are based on the cleaned CSV.")
 
     # Census tract representation
