@@ -14,7 +14,7 @@ Backend owner: project user; frontend dashboard belongs to partner.
 - Google Cloud CLI authentication with service-account impersonation succeeded in its separate command window. VS Code PowerShell still reported that `gcloud` was not recognized; restart VS Code and check `gcloud --version` before continuing.
 - The Cloud Storage upload and signed-download flows have not yet been tested successfully. Do not describe them as finished until both pass.
 - The frontend currently has a FastAPI fetch helper, but still needs its data-loading line switched from the CSV to `fetch_api_data()` and its tests updated to mock the API request.
-- `requirements.txt` now needs `python-multipart`, `pytest-cov`, and `flake8` for upload support and the existing CI workflow.
+- `requirements.txt` now includes `python-multipart`, `pytest-cov`, and `flake8` for upload support and the existing CI workflow.
 
 ## Resume sequence
 
