@@ -46,6 +46,8 @@ Create the SQLite database.
 Develop FastAPI endpoints.
 
 Set up Google Cloud Storage.
+Set your Google Cloud Storage bucket variable:
+$env:GCS_BUCKET="your-bucket-name"
 
 Test the backend.
 
@@ -127,6 +129,7 @@ docs/ – Project proposal and peer review
 diagrams/ – System architecture, data flow, and database schema
 
 src/backend/ – Backend development
+
 
 src/frontend/ – Frontend development
 
